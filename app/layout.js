@@ -82,6 +82,10 @@ export default function RootLayout({ children }) {
         />
         {/* Viewport (mobile SEO) */}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="google-site-verification"
+          content="JosOGt_Un29hmcmyOYjWyoPGIT-FsnPmIC02AgYO7-U"
+        />
       </head>
       <body className="bg-white text-neutral-900 antialiased font-[Inter_Tight]">
         {/* subtle brand background */}
