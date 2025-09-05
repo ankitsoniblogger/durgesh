@@ -64,12 +64,15 @@ export default function Contact() {
         >
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
             <span className="bg-gradient-to-r from-red-500 via-rose-500 to-red-600 bg-clip-text text-transparent">
-              Let’s build something great
+              Backend Development & Consulting Services
             </span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-neutral-700">
-            I read every message. For roles, collaborations, or backend
-            consulting, reach out using the form or email directly.
+            I read every message. Whether you need a backend developer for a new
+            project, are looking to collaborate, or need expert{" "}
+            <strong>backend consulting services</strong>, you can reach out to
+            me directly using the form or email below. Let's work together to
+            build something great.
           </p>
         </motion.header>
 
@@ -179,7 +182,7 @@ export default function Contact() {
                   </>
                 ) : (
                   <>
-                    Send <ArrowRight className="h-4 w-4" />
+                    Request a Consultation <ArrowRight className="h-4 w-4" />
                   </>
                 )}
               </button>
@@ -191,11 +194,6 @@ export default function Contact() {
                 Email directly
               </a>
             </div>
-
-            <p className="mt-3 text-xs text-neutral-500">
-              This form is currently a demo. Connect a Next.js API route or
-              Formspree endpoint to enable sending.
-            </p>
           </motion.form>
 
           {/* === Sidebar: quick contact + availability === */}

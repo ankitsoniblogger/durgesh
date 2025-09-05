@@ -27,7 +27,10 @@ export default function Hero() {
             <span className="text-red-600">microservices</span>
           </h1>
           <p className="mt-4 max-w-xl text-base text-neutral-700">
-            {site.description}
+            A backend-focused software engineer with over 4+ years of
+            professional experience. I specialize in building scalable
+            microservices and robust backend systems using Java, Spring Boot,
+            Kafka, Redis, Docker, Kubernetes (K8s), and AWS.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
