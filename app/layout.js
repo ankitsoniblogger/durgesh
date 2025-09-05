@@ -38,7 +38,7 @@ export const metadata = {
     creator: `@${site.name}`,
     title: `${site.name} — ${site.role}`,
     description: site.description,
-    images: ["/og-image.svg"],
+    images: ["/og-image.jpg"],
   },
   icons: {
     icon: [
