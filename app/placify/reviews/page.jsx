@@ -55,7 +55,7 @@ export default function ReviewsPage() {
   };
 
   return (
-    <main className=" bg-gradient-to-b from-white to-red-50 text-neutral-900">
+    <main className="bg-gradient-to-b from-white to-red-50 text-neutral-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

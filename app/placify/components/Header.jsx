@@ -5,12 +5,12 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-red-100 bg-white/70 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <Link href="/" className="text-lg font-bold text-red-600">
+        <Link href="/placify" className="text-lg font-bold text-red-600">
           Placify
         </Link>
         <nav className="hidden space-x-6 text-sm font-medium text-neutral-700 md:flex">
           <Link href="/placify">Home</Link>
-          <Link href="/placify/reviews">Reviews</Link>
+          <Link href="#reviews">Reviews</Link>
           <a href="#faq">FAQ</a>
         </nav>
         <a

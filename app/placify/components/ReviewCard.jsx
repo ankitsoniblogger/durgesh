@@ -3,7 +3,10 @@ import { Star } from "lucide-react";
 
 export default function ReviewCard({ r }) {
   return (
-    <div className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm hover:shadow-md transition">
+    <div
+      id="reviews"
+      className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm hover:shadow-md transition"
+    >
       <div className="flex items-center gap-2">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star
