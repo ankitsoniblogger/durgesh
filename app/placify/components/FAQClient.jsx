@@ -16,10 +16,6 @@ const faqs = [
     q: "What if I don’t get a job?",
     a: "You don’t pay anything. Placify only succeeds when you do.",
   },
-  {
-    q: "Is it an online or offline program?",
-    a: "Completely online with live sessions, mock interviews, and mentor feedback.",
-  },
 ];
 
 export default function FAQClient() {

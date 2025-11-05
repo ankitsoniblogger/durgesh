@@ -42,7 +42,7 @@ export default function Header() {
             </a>
           ))}
 
-          {/* 🔥 Highlighted Placify Menu */}
+          {/* 🔥 Highlighted Placify Menu
           <Link
             href="/placify"
             className="relative inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:scale-105 hover:shadow-lg"
@@ -52,7 +52,7 @@ export default function Header() {
             <span className="absolute -top-2 -right-2 rounded-full bg-yellow-400 px-1.5 py-0.5 text-[10px] font-extrabold text-red-700 shadow-sm">
               NEW
             </span>
-          </Link>
+          </Link> */}
 
           {/* Resume button */}
           <a
@@ -88,19 +88,6 @@ export default function Header() {
                   {l.label}
                 </a>
               ))}
-
-              {/* 🔥 Placify link mobile */}
-              <Link
-                href="/placify"
-                onClick={() => setOpen(false)}
-                className="relative mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:scale-105"
-              >
-                <Flame className="h-4 w-4 text-yellow-300" />
-                Placify
-                <span className="absolute -top-1.5 -right-2 rounded-full bg-yellow-400 px-1.5 py-0.5 text-[10px] font-extrabold text-red-700 shadow-sm">
-                  NEW
-                </span>
-              </Link>
 
               {/* Resume link */}
               <a

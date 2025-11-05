@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Clock,
 } from "lucide-react";
+import ReviewsPage from "./reviews/page";
 
 export const metadata = {
   title: "Placify — Pay After Placement | Crack Your Dream Job",
@@ -48,64 +49,122 @@ export default function PlacifyPage() {
 
       <HeroClient />
 
-      {/* Why Placify */}
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
         <h2 className="text-center text-2xl font-bold md:text-3xl">
-          Why <span className="text-red-600">Placify</span> Works
+          We Help You In Any{" "}
+          <span className="text-red-600">Online Interview</span>
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-neutral-700">
-          Our proven Pay-After-Placement model helps you grow faster, prepare
-          smarter, and get hired sooner.
+          From Technical interviews to HR Interviews — we help you prepare for
+          every round across all major companies.
         </p>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              icon: Star,
-              title: "Top-rated Mentors",
-              desc: "Learn directly from working professionals from top companies like Google, Amazon, and startups.",
-            },
-            {
-              icon: CheckCircle2,
-              title: "Mock Interview Practice",
-              desc: "Get real interview experience and detailed feedback after every session.",
-            },
-            {
-              icon: Briefcase,
-              title: "Guaranteed Placement",
-              desc: "You pay nothing until you get a job offer. 100% risk-free enrollment.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "Verified Companies",
-              desc: "We partner only with trusted hiring firms and verified recruiters.",
-            },
-            {
-              icon: Clock,
-              title: "Flexible Schedule",
-              desc: "Evening/weekend sessions to suit your academic or work hours.",
-            },
-            {
-              icon: MessageCircle,
-              title: "24/7 WhatsApp Support",
-              desc: "Our placement team is just a message away whenever you need help.",
-            },
-          ].map((f, i) => (
-            <div
-              key={i}
-              className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm hover:shadow-md transition"
-            >
-              <f.icon className="h-8 w-8 text-red-600" />
-              <h3 className="mt-3 text-lg font-semibold">{f.title}</h3>
-              <p className="mt-1 text-sm text-neutral-700">{f.desc}</p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Card 1 */}
+          <div className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm transition hover:shadow-md">
+            <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 4v16h16V4H4zm4 4h8v8H8V8z"
+                />
+              </svg>
             </div>
-          ))}
+            <h3 className="text-lg font-semibold">DSA & Coding</h3>
+            <p className="mt-2 text-sm text-neutral-700">
+              We provide complete assistance with DSA problems, covering
+              everything from Arrays to Graphs.
+            </p>
+          </div>
+
+          {/* Card 2 */}
+          <div className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm transition hover:shadow-md">
+            <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 6v6l4 2"
+                />
+              </svg>
+            </div>
+            <h3 className="text-lg font-semibold">System Design</h3>
+            <p className="mt-2 text-sm text-neutral-700">
+              We’ll guide you through your online System Design interview rounds
+              with expert support.
+            </p>
+          </div>
+
+          {/* Card 3 */}
+          <div className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm transition hover:shadow-md">
+            <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h3 className="text-lg font-semibold">Technical Rounds</h3>
+            <p className="mt-2 text-sm text-neutral-700">
+              We’ll help you in any technical interview round, for every
+              designation.
+            </p>
+          </div>
+
+          {/* Card 4 */}
+          <div className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm transition hover:shadow-md">
+            <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M2 12l9 9 9-9-9-9-9 9z"
+                />
+              </svg>
+            </div>
+            <h3 className="text-lg font-semibold">HR & Soft Skills</h3>
+            <p className="mt-2 text-sm text-neutral-700">
+              Get personalized answers for behavioral interview questions —
+              crafted specifically for each company based on your resume.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* FAQ Section */}
       <FAQClient />
-
+      <ReviewsPage />
       {/* CTA */}
       <section className="bg-gradient-to-r from-red-600 to-rose-600 py-16 text-center text-white">
         <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">

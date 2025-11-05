@@ -4,11 +4,11 @@ export const metadata = {
   title: "Placify Reviews & Success Stories",
   description:
     "Hear from candidates who cracked their dream jobs with Placify. 4.9/5 average rating from 500+ students worldwide.",
-  alternates: { canonical: "https://your-domain.com/placify/reviews" },
+  alternates: { canonical: "https://durgeshsoni.com/placify/reviews" },
   openGraph: {
     title: "Placify Reviews & Success Stories",
     description: "4.9/5 average rating from 500+ students placed globally.",
-    url: "https://your-domain.com/placify/reviews",
+    url: "https://durgeshsoni.com/placify/reviews",
     type: "website",
     images: [{ url: "/placify-reviews-og.jpg", width: 1200, height: 630 }],
   },
@@ -55,7 +55,7 @@ export default function ReviewsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-white to-red-50 text-neutral-900">
+    <main className=" bg-gradient-to-b from-white to-red-50 text-neutral-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
