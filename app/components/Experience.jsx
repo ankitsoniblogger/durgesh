@@ -29,7 +29,7 @@ export default function Experience() {
       company: "NoBroker",
       type: "Full-time",
       location: "Bangalore, India",
-      period: "Jul 2022 — Present",
+      period: "Jul 2022 — Dec 2025",
       highlights: [
         "Built Workflow Automation tool that automated ~70% of CRM tasks, reducing manual effort and increasing operational efficiency by ~40%.",
         "Optimized notification systems, boosting user engagement by ~25%.",
