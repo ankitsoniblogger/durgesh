@@ -32,23 +32,7 @@ export default function Education() {
         "Project Management",
       ],
     },
-    {
-      degree: "Bachelor of Arts (BA)",
-      institution: "Dr. Ram Manohar Lohia Avadh University",
-      period: "Jul 2020 — Jul 2023",
-      location: "Faizabad, India",
-      status: "Completed",
-      expected: "Graduation completed",
-      summary:
-        "Liberal arts foundation emphasizing analytical thinking and strong communication skills.",
-      areas: [
-        "Critical Thinking",
-        "Communication Skills",
-        "Cultural Studies",
-        "Research Methodology",
-        "Problem Solving",
-      ],
-    },
+
   ];
 
   // JSON-LD for SEO

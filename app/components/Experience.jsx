@@ -25,6 +25,27 @@ const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 export default function Experience() {
   const roles = [
     {
+      title: "SDE 2 | Java Backend Developer",
+      company: "Capillary Technologies",
+      type: "Full-time",
+      location: "Bangalore, India",
+      period: "Dec 2025 — Present",
+      highlights: [
+        "Led brand migration and onboarding initiatives, successfully integrating multiple brands into the platform by designing scalable onboarding workflows, reducing onboarding time and ensuring seamless data transition across systems.",
+        "Engineered and optimized a high-performance promotion engine, enabling real-time coupon evaluation and validation for every cart, improving checkout efficiency and enhancing customer experience across high-traffic systems.",
+        "Refactored and enhanced the coupon evaluation logic using scalable microservices architecture, ensuring accurate pricing, discount application, and handling of complex business rules under heavy load.",
+        "Strengthened system security by migrating cluster and database access from root to non-root users, aligning with security best practices, reducing vulnerability risks, and improving compliance across distributed environments.",
+      ],
+      tech: [
+        "Java",
+        "Spring Boot",
+        "Microservices",
+        "AWS",
+        "MySQL",
+        "API Design",
+      ],
+    },
+      {
       title: "SDE | Java Backend Developer",
       company: "NoBroker",
       type: "Full-time",
@@ -46,26 +67,7 @@ export default function Experience() {
         "MySQL",
         "API Design",
       ],
-    },
-    {
-      title: "Internship Java Backend Developer",
-      company: "Almahira Project Management",
-      type: "Internship",
-      location: "Dubai, UAE",
-      period: "Jul 2021 — Jul 2022",
-      highlights: [
-        "Refactored code and optimized queries to reduce API latency, enhancing response times and overall performance.",
-        "Created a generic API in Go to fetch data in a single request, reducing the need for multiple frontend API calls.",
-        "Optimized system architecture by integrating RESTful APIs, improving data synchronization and reducing response time by ~15%.",
-      ],
-      tech: [
-        "Java",
-        "Go",
-        "REST APIs",
-        "System Architecture",
-        "Performance Optimization",
-      ],
-    },
+    }
   ];
 
   return (
