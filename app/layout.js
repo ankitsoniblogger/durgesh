@@ -2,92 +2,61 @@ import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
+const interTight = Inter_Tight({ subsets: ["latin"], display: "swap" });
+
+const title = `${site.name} | ${site.role}`;
+
 export const metadata = {
-  title: `${site.name} — ${site.role}`,
-  description:
-    "Backend Engineer portfolio — Java, Spring Boot, Microservices, Kafka, Redis, Docker, Kubernetes, AWS, Next.js.",
-  keywords: [
-    "Java Backend Developer",
-    "Spring Boot",
-    "Microservices",
-    "System Design",
-    "Portfolio",
-    "Durgesh Soni",
-  ],
+  metadataBase: new URL(site.portfolioURL),
+  title,
+  description: site.description,
   authors: [{ name: site.name, url: site.portfolioURL }],
   creator: site.name,
   publisher: site.name,
-  alternates: { canonical: site.portfolioURL },
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name} — ${site.role}`,
+    title,
     description: site.description,
-    url: site.portfolioURL,
+    url: "/",
+    siteName: site.name,
+    locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/og-image.jpg", // 👈 place this image in /public
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: `${site.name} Portfolio Preview`,
+        alt: site.name,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: site.portfolioURL,
-    creator: `@${site.name}`,
-    title: `${site.name} — ${site.role}`,
+    title,
     description: site.description,
     images: ["/og-image.jpg"],
   },
-  icons: {
-    icon: [
-      { url: "/favicon.svg" }, // fallback
-      { url: "/favicon.svg", sizes: "32x32", type: "image/png" },
-      { url: "/favicon.svg", sizes: "16x16", type: "image/png" },
-    ],
-    apple: [{ url: "/favicon.svg", sizes: "180x180" }],
-    other: [{ rel: "mask-icon", url: "/favicon.svg", color: "#ff0000" }],
-  },
-  themeColor: "#ffffff",
+  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
   robots: {
     index: true,
     follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
   },
+  verification: { google: "JosOGt_Un29hmcmyOYjWyoPGIT-FsnPmIC02AgYO7-U" },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        {/* Google Fonts Inter Tight */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-        {/* Person JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: site.name,
-              jobTitle: "Software Engineer",
-              url: site.portfolioURL,
-              email: site.email,
-              sameAs: [site.github, site.linkedin],
-            }),
-          }}
-        />
-        {/* Viewport (mobile SEO) */}
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta
-          name="google-site-verification"
-          content="JosOGt_Un29hmcmyOYjWyoPGIT-FsnPmIC02AgYO7-U"
-        />
-      </head>
-      <body className="bg-white text-neutral-900 antialiased font-[Inter_Tight]">
+    // Browser extensions (e.g. Google Tag Assistant) add attributes to <html>
+    // before React loads; this ignores mismatches on this one element only.
+    <html lang="en" className={interTight.className} suppressHydrationWarning>
+      <body className="bg-white text-neutral-900 antialiased">
         {/* subtle brand background */}
         <div
           aria-hidden

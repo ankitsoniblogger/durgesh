@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Building2,
   Calendar,
@@ -25,16 +24,16 @@ const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 export default function Experience() {
   const roles = [
     {
-      title: "SDE 2 | Java Backend Developer",
+      title: "Senior Software Engineer",
       company: "Capillary Technologies",
       type: "Full-time",
       location: "Bangalore, India",
-      period: "Dec 2025 — Present",
+      period: "Nov 2025 — Oct 2026",
       highlights: [
-        "Led brand migration and onboarding initiatives, successfully integrating multiple brands into the platform by designing scalable onboarding workflows, reducing onboarding time and ensuring seamless data transition across systems.",
-        "Engineered and optimized a high-performance promotion engine, enabling real-time coupon evaluation and validation for every cart, improving checkout efficiency and enhancing customer experience across high-traffic systems.",
-        "Refactored and enhanced the coupon evaluation logic using scalable microservices architecture, ensuring accurate pricing, discount application, and handling of complex business rules under heavy load.",
-        "Strengthened system security by migrating cluster and database access from root to non-root users, aligning with security best practices, reducing vulnerability risks, and improving compliance across distributed environments.",
+        "Led brand migration and onboarding automation, integrating multiple enterprise brands into the platform through scalable onboarding workflows that reduced onboarding time and ensured seamless data transition across distributed systems.",
+        "Engineered a high-performance promotion engine for real-time coupon evaluation and validation on every cart transaction, processing millions of validations daily with sub-100ms response time.",
+        "Refactored coupon evaluation logic into a scalable microservices architecture, ensuring accurate pricing, discount application, and complex business-rule handling under heavy production load.",
+        "Hardened system security by migrating cluster and database access from root to non-root users, reducing vulnerability risks and achieving compliance across all distributed environments.",
       ],
       tech: [
         "Java",
@@ -45,29 +44,34 @@ export default function Experience() {
         "API Design",
       ],
     },
-      {
-      title: "SDE | Java Backend Developer",
-      company: "NoBroker",
+    {
+      title: "Software Development Engineer, Java Backend",
+      company: "NoBroker Technologies",
       type: "Full-time",
       location: "Bangalore, India",
-      period: "Jul 2022 — Dec 2025",
+      period: "Jul 2022 — Oct 2025",
       highlights: [
-        "Built Workflow Automation tool that automated ~70% of CRM tasks, reducing manual effort and increasing operational efficiency by ~40%.",
-        "Optimized notification systems, boosting user engagement by ~25%.",
+        "Designed and delivered highly scalable backend systems using Java, Spring Boot, and microservices, supporting millions of daily transactions with zero-downtime deployments.",
+        "Built AI-integrated automation pipelines that eliminated 70% of manual CRM operations and increased operational efficiency by 40%.",
+        "Optimized KYC and onboarding automation workflows, reducing verification turnaround time while ensuring full regulatory compliance.",
+        "Architected distributed lead-approval and real-time notification systems on Apache Kafka, improving approval accuracy by 20% and customer engagement by 25%.",
+        "Integrated Spring Batch pipelines for large-scale data synchronization across 5+ sources, enabling near-real-time processing.",
+        "Delivered a Customer 360 platform consolidating multi-source data into a unified backend, giving business teams richer customer insights.",
         "Improved deep-linking functionality, reducing user navigation time by ~30%.",
-        "Designed and built approval systems, improving process accuracy by ~35%.",
-        "Created a reusable notes module for internal services, enabling multiple teams to integrate via a unified solution.",
-        "Collaborated with cross-functional teams in distributed environments, leveraging Slack and Jira for asynchronous coordination.",
+        "Created a reusable notes module that multiple internal teams integrate through one unified solution.",
+        "Collaborated with product managers, data engineers, and data scientists to align API design and technical architecture with product goals.",
       ],
       tech: [
         "Java",
         "Spring Boot",
         "Microservices",
+        "Apache Kafka",
+        "Spring Batch",
         "AWS",
         "MySQL",
         "API Design",
       ],
-    }
+    },
   ];
 
   return (
@@ -107,7 +111,7 @@ export default function Experience() {
 
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                 <div className="flex items-start gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-700">
+                  <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-red-50 text-red-700">
                     <Layers className="h-5 w-5" />
                   </span>
                   <div>
@@ -148,10 +152,10 @@ export default function Experience() {
               </div>
 
               <div className="mt-5 border-t border-red-100 pt-4">
-                <h5 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-neutral-700">
+                <h4 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-neutral-700">
                   <Cpu className="h-4 w-4 text-red-600" />
                   Technologies & Skills
-                </h5>
+                </h4>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {r.tech.map((t) => (
                     <span
@@ -170,9 +174,9 @@ export default function Experience() {
         {/* === Career Highlights Strip (new) === */}
         <CareerHighlights
           items={[
-            { value: 4, suffix: "+", label: "Years Experience" },
-            { value: 70, suffix: "%", label: "Task Automation" },
-            { value: 40, suffix: "%", label: "Efficiency Increase" },
+            { value: "4.5+", label: "Years Experience" },
+            { value: "70%", label: "CRM Tasks Automated" },
+            { value: "40%", label: "Efficiency Increase" },
           ]}
         />
       </div>
@@ -206,46 +210,18 @@ function CareerHighlights({ items }) {
 
       <div className="mt-4 grid gap-6 sm:grid-cols-3">
         {items.map((it, idx) => (
-          <Highlight
-            key={idx}
-            value={it.value}
-            suffix={it.suffix}
-            label={it.label}
-          />
+          <Highlight key={idx} value={it.value} label={it.label} />
         ))}
       </div>
     </motion.aside>
   );
 }
 
-function Highlight({ value, suffix = "", label }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const [num, setNum] = useState(0);
-
-  // simple count-up when visible
-  useEffect(() => {
-    if (!inView) return;
-    let frame;
-    const start = performance.now();
-    const duration = 900;
-    const step = (t) => {
-      const p = Math.min(1, (t - start) / duration);
-      setNum(Math.floor(value * (0.2 + 0.8 * p))); // ease in a bit
-      if (p < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, value]);
-
-  const display = useMemo(() => `${num}${suffix}`, [num, suffix]);
-
+function Highlight({ value, label }) {
   return (
-    <div ref={ref} className="text-center">
-      <div className="text-xl font-extrabold tracking-tight sm:text-2xl">
-        <span className="bg-red-500 bg-clip-text text-transparent">
-          {display}
-        </span>
+    <div className="text-center">
+      <div className="text-xl font-extrabold tracking-tight text-red-600 sm:text-2xl">
+        {value}
       </div>
       <div className="mt-1 text-xs text-neutral-600">{label}</div>
     </div>
@@ -260,7 +236,7 @@ function TypeBadge({ type }) {
   return (
     <span
       className={[
-        "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold",
+        "inline-flex flex-none items-center self-start whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold",
         isFullTime
           ? "bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white"
           : "bg-gradient-to-r from-emerald-500 to-lime-500 text-white",

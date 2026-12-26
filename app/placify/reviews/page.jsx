@@ -10,7 +10,7 @@ export const metadata = {
     description: "4.9/5 average rating from 500+ students placed globally.",
     url: "https://durgeshsoni.com/placify/reviews",
     type: "website",
-    images: [{ url: "/placify-reviews-og.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
 };
 

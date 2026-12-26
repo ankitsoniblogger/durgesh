@@ -1,46 +1,49 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowRight,
   CheckCircle2,
+  Cloud,
+  Gauge,
   Github,
   Linkedin,
   Mail,
   MapPin,
   Phone,
+  Server,
   ShieldCheck,
   Sparkles,
   Timer,
+  Workflow,
 } from "lucide-react";
 import { site } from "@/lib/site";
 
 const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 
+const services = [
+  {
+    title: "API & Microservices Development",
+    icon: Server,
+    desc: "REST and gRPC services in Java and Spring Boot, from new builds to extending an existing platform.",
+  },
+  {
+    title: "Performance Optimization",
+    icon: Gauge,
+    desc: "Finding and fixing slow paths with query tuning, Redis caching, and Kafka-based async processing.",
+  },
+  {
+    title: "Workflow Automation",
+    icon: Workflow,
+    desc: "Internal tools, approval systems, and notifications that take manual steps out of daily operations.",
+  },
+  {
+    title: "Cloud & Deployment",
+    icon: Cloud,
+    desc: "Docker, Kubernetes, and CI/CD on AWS, with monitoring and safer database and cluster access.",
+  },
+];
+
 export default function Contact() {
-  const [sent, setSent] = useState(false);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: `${site.name} — Contact`,
-    url: site.portfolioURL ? `${site.portfolioURL}#contact` : undefined,
-    mainEntity: {
-      "@type": "Person",
-      name: site.name,
-      email: site.email,
-      sameAs: [site.github, site.linkedin].filter(Boolean),
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "Job Opportunities / Project Enquiries",
-        email: site.email,
-        areaServed: "Worldwide",
-        availableLanguage: ["English"],
-      },
-    },
-  };
-
   return (
     <section
       id="contact"
@@ -48,12 +51,6 @@ export default function Contact() {
       aria-label="Contact"
     >
       <div className={container}>
-        {/* JSON-LD for SEO */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-
         {/* Header */}
         <motion.header
           initial={{ opacity: 0, y: 20 }}
@@ -71,130 +68,44 @@ export default function Contact() {
             I read every message. Whether you need a backend developer for a new
             project, are looking to collaborate, or need expert{" "}
             <strong>backend consulting services</strong>, you can reach out to
-            me directly using the form or email below. Let's work together to
-            build something great.
+            me directly by email. Let&apos;s work together to build something
+            great.
           </p>
         </motion.header>
 
         <div className="mt-8 grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
-          {/* === Form === */}
-          <motion.form
+          {/* === Services === */}
+          <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.05 }}
-            className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm"
-            // --- ACTION HOOKS ---
-            // action="https://formspree.io/f/xxxxxxx" method="POST"
-            // onSubmit={async (e)=>{/* call /api/contact */}}
-            onSubmit={(e) => {
-              e.preventDefault();
-              // simulate success UI (replace with real submit)
-              setSent(true);
-              setTimeout(() => setSent(false), 3000);
-            }}
+            className="flex flex-col rounded-2xl border border-red-100 bg-white p-6 shadow-sm"
           >
-            {/* honeypot (spam guard) */}
-            <input
-              type="text"
-              name="company_website"
-              className="hidden"
-              tabIndex={-1}
-              autoComplete="off"
-            />
+            <ul className="grid flex-1 gap-x-8 gap-y-7 sm:grid-cols-2">
+              {services.map((s) => (
+                <li key={s.title}>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-700">
+                    <s.icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <h3 className="mt-3 text-base font-semibold">{s.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-700">
+                    {s.desc}
+                  </p>
+                </li>
+              ))}
+            </ul>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <label className="grid gap-1 text-sm">
-                <span className="font-medium">Name</span>
-                <input
-                  name="name"
-                  required
-                  type="text"
-                  className="rounded-xl border border-red-200 px-3 py-2 outline-none focus:ring-2 focus:ring-red-500/40"
-                  placeholder="Your name"
-                />
-              </label>
-              <label className="grid gap-1 text-sm">
-                <span className="font-medium">Email</span>
-                <input
-                  name="email"
-                  required
-                  type="email"
-                  className="rounded-xl border border-red-200 px-3 py-2 outline-none focus:ring-2 focus:ring-red-500/40"
-                  placeholder="you@example.com"
-                />
-              </label>
-            </div>
-
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <label className="grid gap-1 text-sm">
-                <span className="font-medium">Subject</span>
-                <input
-                  name="subject"
-                  type="text"
-                  className="rounded-xl border border-red-200 px-3 py-2 outline-none focus:ring-2 focus:ring-red-500/40"
-                  placeholder="Project, role, consulting…"
-                />
-              </label>
-              <label className="grid gap-1 text-sm">
-                <span className="font-medium">Budget / Range (optional)</span>
-                <select
-                  name="budget"
-                  className="rounded-xl border border-red-200 px-3 py-2 outline-none focus:ring-2 focus:ring-red-500/40"
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Select a rough range
-                  </option>
-                  <option value="tbd">TBD</option>
-                  <option value="1k-3k">$1k – $3k</option>
-                  <option value="3k-10k">$3k – $10k</option>
-                  <option value="10k+">$10k+</option>
-                </select>
-              </label>
-            </div>
-
-            <label className="mt-4 grid gap-1 text-sm">
-              <span className="font-medium">Message</span>
-              <textarea
-                name="message"
-                rows="5"
-                required
-                className="rounded-xl border border-red-200 px-3 py-2 outline-none focus:ring-2 focus:ring-red-500/40"
-                placeholder="Tell me about your project, timeline, and goals…"
-              />
-            </label>
-
-            <label className="mt-4 flex items-start gap-2 text-xs text-neutral-600">
-              <input type="checkbox" required className="mt-0.5" /> I agree to
-              be contacted back about this inquiry.
-            </label>
-
-            <div className="mt-5 flex items-center gap-3">
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:translate-y-[-1px] hover:shadow"
-                aria-live="polite"
-              >
-                {sent ? (
-                  <>
-                    <CheckCircle2 className="h-4 w-4" /> Sent!
-                  </>
-                ) : (
-                  <>
-                    Request a Consultation <ArrowRight className="h-4 w-4" />
-                  </>
-                )}
-              </button>
+            <div className="mt-7 border-t border-red-100 pt-5">
               <a
-                href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-600 hover:text-white"
+                href={`mailto:${site.email}?subject=${encodeURIComponent("Backend consultation request")}`}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:translate-y-[-1px] hover:shadow"
               >
-                <Mail className="h-4 w-4" />
-                Email directly
+                <Mail className="h-4 w-4" aria-hidden />
+                Request a Consultation
               </a>
             </div>
-          </motion.form>
+          </motion.div>
 
           {/* === Sidebar: quick contact + availability === */}
           <motion.aside
@@ -268,11 +179,11 @@ export default function Contact() {
               </div>
               <ul className="mt-3 space-y-2">
                 <li className="flex items-start gap-2">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 text-red-600" />
-                  <span>Open to Backend roles (India / Remote / Global).</span>
+                  <ShieldCheck className="mt-0.5 h-4 w-4 flex-none text-red-600" />
+                  <span>Immediate joiner, open to Senior Backend roles (India / Remote / Global).</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 text-red-600" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-red-600" />
                   <span>Typical response within 24 hours.</span>
                 </li>
               </ul>

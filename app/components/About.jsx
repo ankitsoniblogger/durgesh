@@ -11,6 +11,7 @@ import {
   GitBranch,
   MapPin,
   Server,
+  ShieldCheck,
   Sparkles,
   Target,
 } from "lucide-react";
@@ -23,14 +24,14 @@ export default function About() {
   const stats = [
     {
       k: "Experience",
-      v: "4+ years",
+      v: site.experience,
       icon: Award,
       highlight: true,
-      desc: "Hands-on with Java 17, Spring Boot, event-driven systems.",
+      desc: "Java, Spring Boot, and event-driven distributed systems.",
     },
     {
       k: "Current Base",
-      v: site.location || "Dubai, UAE",
+      v: site.location,
       icon: MapPin,
       desc: "Open to India / Remote / Global roles.",
     },
@@ -48,7 +49,7 @@ export default function About() {
     },
     {
       k: "Data & Messaging",
-      v: "Kafka • Redis • Postgres",
+      v: "Kafka • Redis • MySQL",
       icon: Database,
       desc: "Event streams, idempotency & saga patterns.",
     },
@@ -68,7 +69,8 @@ export default function About() {
     { label: "Redis", icon: Database },
     { label: "Docker/K8s", icon: Server },
     { label: "AWS", icon: CloudIcon },
-    { label: "Observability (OTel)", icon: Target },
+    { label: "LLM APIs", icon: Sparkles },
+    { label: "TDD & CI/CD", icon: Target },
   ];
 
   // Key bullet points (SEO-leaning but natural)
@@ -76,6 +78,39 @@ export default function About() {
     "Design and evolve microservices with clean contracts and strong SLOs.",
     "Reduce P99 latency using caching, batching, async workers, and backpressure.",
     "Own CI/CD, rollout strategies, and incident response to improve MTTR.",
+  ];
+
+  const achievements = [
+    {
+      title: "40% efficiency gain",
+      text: "Automated 70% of CRM operations with intelligent workflow pipelines.",
+      icon: Gauge,
+    },
+    {
+      title: "AI-powered dev velocity",
+      text: "Brought GitHub Copilot and LLM APIs into development, cutting feature time by ~30%.",
+      icon: Sparkles,
+    },
+    {
+      title: "Sub-100ms promotion engine",
+      text: "Real-time coupon evaluation handling millions of cart validations daily.",
+      icon: Server,
+    },
+    {
+      title: "25% engagement uplift",
+      text: "Distributed notification and lead-approval systems, with approval accuracy up 20%.",
+      icon: Target,
+    },
+    {
+      title: "Faster brand onboarding",
+      text: "End-to-end onboarding automation for enterprise brands with zero data integrity issues.",
+      icon: BadgeCheck,
+    },
+    {
+      title: "100% security compliance",
+      text: "Led root to non-root access migration across all cluster and database environments.",
+      icon: ShieldCheck,
+    },
   ];
 
   return (
@@ -98,8 +133,9 @@ export default function About() {
                 scalable microservices
               </strong>
               , performance, and reliability. I design APIs, break monoliths
-              into well-factored services, and obsess over clear telemetry and
-              incident-ready systems.
+              into well-factored services, and bring AI into both products and
+              development workflows. I care about TDD, CI/CD, SOLID principles,
+              and Agile delivery.
             </p>
           </header>
 
@@ -107,7 +143,7 @@ export default function About() {
           <div className="mt-6 rounded-2xl border border-red-100 bg-gradient-to-r from-red-50 to-white p-4 sm:p-5">
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
                   <Sparkles className="h-5 w-5" />
                 </span>
                 <div>
@@ -157,7 +193,7 @@ export default function About() {
               <div className="flex items-start gap-3">
                 <span
                   className={[
-                    "grid h-10 w-10 place-items-center rounded-xl",
+                    "grid h-10 w-10 flex-none place-items-center rounded-xl",
                     highlight
                       ? "bg-red-600 text-white shadow-sm shadow-red-600/30"
                       : "bg-red-50 text-red-700",
@@ -197,7 +233,7 @@ export default function About() {
                   key={i}
                   className="flex items-start gap-2 text-sm text-neutral-700"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 text-red-600" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-red-600" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -231,38 +267,25 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-10 overflow-hidden rounded-2xl border border-red-100 bg-white p-5"
-          aria-label="Highlights and achievements"
+          className="mt-10 overflow-hidden rounded-2xl border border-red-100 bg-white p-6 shadow-sm"
+          aria-labelledby="achievements-title"
         >
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="flex items-start gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-red-50 text-red-700">
-                <Target className="h-4.5 w-4.5" />
-              </span>
-              <p className="text-sm text-neutral-700">
-                Led migrations with zero-downtime rollouts and clear rollback
-                plans.
-              </p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-red-50 text-red-700">
-                <Gauge className="h-4.5 w-4.5" />
-              </span>
-              <p className="text-sm text-neutral-700">
-                Improved P99 latency by <strong>~35%</strong> using caching +
-                async pipelines.
-              </p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-red-50 text-red-700">
-                <BadgeCheck className="h-4.5 w-4.5" />
-              </span>
-              <p className="text-sm text-neutral-700">
-                Introduced tracing (OTel) to reduce MTTR and raise engineering
-                confidence.
-              </p>
-            </div>
-          </div>
+          <h3 id="achievements-title" className="text-lg font-semibold">
+            Key achievements
+          </h3>
+          <ul className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {achievements.map(({ title, text, icon: Icon }) => (
+              <li key={title} className="flex items-start gap-3">
+                <span className="grid h-9 w-9 flex-none place-items-center rounded-lg bg-red-50 text-red-700">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <div>
+                  <p className="font-semibold">{title}</p>
+                  <p className="mt-0.5 text-sm text-neutral-700">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </motion.aside>
       </div>
     </section>

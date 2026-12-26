@@ -4,14 +4,13 @@ import { motion } from "framer-motion";
 import {
   Braces,
   Cloud,
-  Code2,
   Database,
-  GitBranch,
+  FlaskConical,
   Layers,
   Monitor,
   Server,
-  Settings,
-  Terminal,
+  Sparkles,
+  Workflow,
 } from "lucide-react";
 
 const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
@@ -19,49 +18,129 @@ const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 export default function Skills() {
   const groups = [
     {
-      title: "Core Backend",
+      title: "Languages & Frameworks",
       icon: Server,
-      desc: "Building reliable APIs and microservices with modern Java frameworks.",
+      desc: "Reliable services on the modern Java and Spring stack.",
       items: [
-        { label: "Java 17", level: 90 },
-        { label: "Spring Boot", level: 90 },
-        { label: "Spring Cloud", level: 80 },
-        { label: "REST/gRPC", level: 85 },
+        "Java",
+        "Spring Boot",
+        "Spring MVC",
+        "Spring Security",
+        "Spring Cloud",
+        "Spring Batch",
+        "WebFlux",
+        "JavaScript",
       ],
     },
     {
-      title: "Data & Messaging",
-      icon: Database,
-      desc: "Streaming, caching, and persistence layers for scalable systems.",
+      title: "API Development",
+      icon: Braces,
+      desc: "Clear contracts, from design through versioning.",
       items: [
-        { label: "PostgreSQL", level: 85 },
-        { label: "Kafka", level: 80 },
-        { label: "Redis", level: 85 },
-        { label: "Elasticsearch", level: 75 },
+        "RESTful APIs",
+        "gRPC",
+        "OpenAPI / Swagger",
+        "API Gateway",
+        "Rate Limiting",
+        "API Versioning",
+        "Webhooks",
+        "Third-party API Orchestration",
+      ],
+    },
+    {
+      title: "Databases & Caching",
+      icon: Database,
+      desc: "Persistence, search, and caching for scalable systems.",
+      items: [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Hibernate",
+      ],
+    },
+    {
+      title: "Messaging & Data Processing",
+      icon: Workflow,
+      desc: "Event streams and large-scale batch pipelines.",
+      items: [
+        "Apache Kafka",
+        "Event-Driven Architecture",
+        "Async Processing",
+        "Batch Processing",
+        "Data Synchronization",
+        "Multi-source Data Integration",
       ],
     },
     {
       title: "DevOps & Cloud",
       icon: Cloud,
-      desc: "Infrastructure, monitoring, and deployments across distributed systems.",
+      desc: "Automated delivery and monitoring in the cloud.",
       items: [
-        { label: "Docker", level: 85 },
-        { label: "Kubernetes", level: 80 },
-        { label: "AWS", level: 75 },
-        { label: "CI/CD", level: 80 },
-        { label: "Grafana", level: 70 },
+        "AWS (EC2, S3, RDS)",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "GitHub Actions",
+        "CI/CD",
+        "Grafana",
+      ],
+    },
+    {
+      title: "Architecture & Patterns",
+      icon: Layers,
+      desc: "Designs that stay maintainable as systems grow.",
+      items: [
+        "Microservices",
+        "System Design",
+        "Distributed Systems",
+        "SOLID Principles",
+        "Design Patterns",
+        "Domain-Driven Design",
+        "Agile / Scrum",
+      ],
+    },
+    {
+      title: "AI & Dev Automation",
+      icon: Sparkles,
+      desc: "LLMs in products and in the development workflow.",
+      items: [
+        "LLM API Integration",
+        "GitHub Copilot",
+        "AI-Powered Code Review",
+        "Code Automation",
+        "Onboarding Automation",
+      ],
+    },
+    {
+      title: "Testing & Quality",
+      icon: FlaskConical,
+      desc: "Confidence at every level of the test pyramid.",
+      items: [
+        "JUnit",
+        "Mockito",
+        "TDD",
+        "Integration Testing",
+        "Contract Testing",
+        "Jest",
       ],
     },
     {
       title: "Web & Tools",
       icon: Monitor,
-      desc: "Frontend frameworks, testing, and developer productivity toolchains.",
+      desc: "Frontend and everyday collaboration tools.",
       items: [
-        { label: "Next.js", level: 75 },
-        { label: "React", level: 75 },
-        { label: "Tailwind", level: 80 },
-        { label: "Git", level: 85 },
-        { label: "Jest", level: 70 },
+        "Next.js",
+        "React",
+        "Tailwind",
+        "Git",
+        "Maven",
+        "Jira",
+        "Trello",
+        "Slack",
+        "IntelliJ IDEA",
+        "Postman",
       ],
     },
   ];
@@ -93,19 +172,19 @@ export default function Skills() {
           </header>
 
           {/* Skills grid */}
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {groups.map((g, idx) => (
               <motion.article
                 key={g.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                transition={{ duration: 0.5, delay: (idx % 3) * 0.05 }}
                 className="relative rounded-2xl border border-red-100 bg-white p-6 shadow-sm transition hover:shadow-md"
               >
                 {/* Header */}
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-700">
+                  <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-red-50 text-red-700">
                     <g.icon className="h-5 w-5" />
                   </span>
                   <div>
@@ -114,23 +193,16 @@ export default function Skills() {
                   </div>
                 </div>
 
-                {/* Items with progress bars */}
-                <div className="mt-4 space-y-4">
-                  {g.items.map((s) => (
-                    <div key={s.label}>
-                      <div className="flex items-center justify-between text-xs font-medium text-neutral-700">
-                        <span>{s.label}</span>
-                        <span className="text-neutral-500">{s.level}%</span>
-                      </div>
-                      <div className="mt-1 h-2 w-full rounded-full bg-red-100">
-                        <div
-                          className="h-2 rounded-full bg-red-600 transition-all"
-                          style={{ width: `${s.level}%` }}
-                        />
-                      </div>
-                    </div>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {g.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-medium text-red-700"
+                    >
+                      {item}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </motion.article>
             ))}
           </div>

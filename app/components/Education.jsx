@@ -7,6 +7,7 @@ import {
   MapPin,
   BookOpen,
   CheckCircle2,
+  Code2,
   Sparkles,
   BadgeCheck,
 } from "lucide-react";
@@ -16,47 +17,27 @@ const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 export default function Education() {
   const items = [
     {
-      degree: "Master of Computer Application (MCA)",
+      degree: "Master of Computer Applications (MCA)",
       institution: "Manipal University Jaipur",
       period: "Aug 2023 — Jul 2025",
       location: "Jaipur, India",
       status: "Completed",
       expected: "July 2025",
       summary:
-        "Advanced study in computer applications with focus on software development, algorithms, and system design.",
+        "Specialized in distributed systems, cloud computing, software architecture, and design patterns.",
       areas: [
-        "Advanced Software Development",
-        "Algorithm Design & Analysis",
+        "Advanced Java",
+        "Microservices Architecture",
         "Database Management Systems",
-        "System Architecture",
-        "Project Management",
+        "Cloud Infrastructure",
+        "Algorithms & Data Structures",
+      ],
+      projects: [
+        "Multi-tenant SaaS backend using Spring Boot & Kubernetes",
+        "AI-assisted task-management API integrating OpenAI endpoints",
       ],
     },
-
   ];
-
-  // JSON-LD for SEO
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: items.map((e, i) => ({
-      "@type": "EducationalOccupationalCredential",
-      position: i + 1,
-      name: e.degree,
-      description: e.summary,
-      educationalLevel: e.degree.includes("Master")
-        ? "Postgraduate"
-        : "Undergraduate",
-      recognizedBy: {
-        "@type": "CollegeOrUniversity",
-        name: e.institution,
-        address: e.location,
-      },
-      validFor: e.status === "In Progress" ? "P2Y" : undefined,
-      startDate: e.period.split("—")[0].trim(),
-      endDate: e.period.split("—")[1].trim(),
-    })),
-  };
 
   return (
     <section
@@ -65,12 +46,6 @@ export default function Education() {
       aria-label="Education"
     >
       <div className={container}>
-        {/* JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-
         {/* Header */}
         <motion.header
           initial={{ opacity: 0, y: 16 }}
@@ -105,7 +80,7 @@ export default function Education() {
                 {/* Left content */}
                 <div className="p-6 sm:p-7">
                   <div className="flex items-start gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-700">
+                    <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-red-50 text-red-700">
                       <GraduationCap className="h-5 w-5" />
                     </span>
                     <div>
@@ -137,7 +112,7 @@ export default function Education() {
                   <div className="mt-5">
                     <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-700">
                       <BookOpen className="h-4 w-4 text-red-600" />
-                      Key Areas of Study
+                      Key Coursework
                     </h4>
                     <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                       {e.areas.map((a) => (
@@ -145,7 +120,25 @@ export default function Education() {
                           key={a}
                           className="flex items-start gap-2 text-sm text-neutral-800"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 text-red-600" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-red-600" />
+                          <span>{a}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-5">
+                    <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-700">
+                      <Code2 className="h-4 w-4 text-red-600" />
+                      Academic Projects
+                    </h4>
+                    <ul className="mt-2 space-y-2">
+                      {e.projects.map((a) => (
+                        <li
+                          key={a}
+                          className="flex items-start gap-2 text-sm text-neutral-800"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-red-600" />
                           <span>{a}</span>
                         </li>
                       ))}

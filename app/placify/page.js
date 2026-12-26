@@ -22,14 +22,14 @@ export const metadata = {
       "Pay only when you get placed. 1-on-1 mentorship & job interview training program.",
     url: "https://durgeshsoni.com/placify",
     type: "website",
-    images: [{ url: "/placify-og.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Placify — Pay After Placement",
     description:
       "We guide you through every online interview. Pay only when you get placed.",
-    images: ["/placify-og.jpg"],
+    images: ["/og-image.jpg"],
   },
   keywords: [
     "Placify",

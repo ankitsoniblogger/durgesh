@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { site } from "@/lib/site";
 import Image from "next/image";
@@ -13,24 +10,23 @@ export default function Hero() {
       <div
         className={`${container} grid items-center gap-10 py-16 md:grid-cols-2 md:py-24`}
       >
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
+        <div>
           <span className="inline-block rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold tracking-wide text-red-700">
-            Open to SDE-2 / Backend roles
+            Immediate joiner · Open to Senior Backend roles
           </span>
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <span className="mb-2 block text-base font-semibold leading-normal tracking-normal text-neutral-700 sm:text-lg">
+              {site.name}, Senior Java Backend Engineer
+            </span>
             Building reliable, scalable{" "}
             <span className="text-red-600">microservices</span>
           </h1>
           <p className="mt-4 max-w-xl text-base text-neutral-700">
-            A backend-focused software engineer with over 4+ years of
-            professional experience. I specialize in building scalable
-            microservices and robust backend systems using Java, Spring Boot,
-            Kafka, Redis, Docker, Kubernetes (K8s), and AWS.
+            Senior Software Engineer with {site.experience} of experience
+            building scalable, high-performance distributed systems and
+            cloud-native backends with Java, Spring Boot, Kafka, Redis, Docker,
+            Kubernetes, and AWS. Most recently at Capillary Technologies,
+            working on promotion engines and loyalty platforms.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -71,28 +67,23 @@ export default function Hero() {
               <Linkedin className="h-4 w-4" /> LinkedIn
             </a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
-          className="relative"
-        >
-          <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-red-100 bg-white p-4 shadow-sm md:ms-auto">
+        <div className="relative">
+          <div className="relative aspect-square w-full max-w-sm mx-auto overflow-hidden rounded-3xl border border-red-100 bg-white p-4 shadow-sm md:me-0">
             <div className="absolute inset-0 -z-10 bg-[conic-gradient(from_90deg_at_50%_50%,theme(colors.red.500/5%)_0deg,transparent_60deg)]" />
-            <div className="grid h-full place-items-center rounded-2xl bg-gradient-to-br from-white to-red-50">
+            <div className="relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-white to-red-50">
               <Image
                 src="/hero.jpg"
-                alt="Durgesh Soni"
-                width={1000}
-                height={1000}
-                className="rounded-2xl"
+                alt="Durgesh Soni, Senior Java Backend Engineer"
+                fill
+                priority
+                sizes="(min-width: 432px) 350px, 90vw"
+                className="object-cover object-top"
               />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

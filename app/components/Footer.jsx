@@ -14,7 +14,7 @@ export default function Footer() {
         <p className="text-sm text-neutral-600">
           © {new Date().getFullYear()} {site.name}. All rights reserved.
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <a
             href={site.github}
             target="_blank"
